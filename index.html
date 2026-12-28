@@ -1,0 +1,840 @@
+<!doctype html>
+<html lang="fr">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Nouhaila EL HAMAL · Ingénieure en sécurité des systèmes d’information</title>
+<meta name="description" content="Portfolio de Nouhaila EL HAMAL, élève ingénieure en sécurité des systèmes d’information (FST Marrakech) : SOC, pentest, IAM, DevSecOps. Disponible pour un stage PFE de 6 mois dès février 2027.">
+<meta property="og:title" content="Nouhaila EL HAMAL · Sécurité des SI · SOC · DevSecOps">
+<meta property="og:description" content="Labs SOC, pentest, IAM et DevSecOps. Disponible pour un stage PFE de 6 mois dès février 2027.">
+<meta property="og:type" content="website">
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Crect x='4' y='4' width='56' height='56' rx='14' fill='%230E1013' stroke='%232F86FF' stroke-width='4'/%3E%3Ctext x='32' y='41' font-family='monospace' font-size='24' font-weight='700' fill='%232F86FF' text-anchor='middle'%3ENE%3C/text%3E%3C/svg%3E">
+
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=JetBrains+Mono:wght@400;500;600&family=Space+Grotesk:wght@400;500;600;700&display=swap" rel="stylesheet">
+<style>
+body{margin:0;background:#0E1013}
+a{color:inherit;text-decoration:none}
+button{font-family:inherit}
+.grid-bg{background-color:#0E1013;background-image:radial-gradient(#2A2E36 1.2px,transparent 1.2px);background-size:26px 26px}
+@keyframes fadeUp{from{opacity:0;transform:translateY(14px)}to{opacity:1;transform:translateY(0)}}
+@keyframes blink{0%,49%{opacity:1}50%,100%{opacity:0}}
+@keyframes cyc{0%,20%{transform:translateY(0)}25%,45%{transform:translateY(-20%)}50%,70%{transform:translateY(-40%)}75%,95%{transform:translateY(-60%)}100%{transform:translateY(-80%)}}
+@keyframes breathe{0%,100%{opacity:.55}50%{opacity:1}}
+@keyframes ring{0%{transform:scale(.8);opacity:.8}100%{transform:scale(1.7);opacity:0}}
+.tl{opacity:0;animation:fadeUp .8s ease forwards}
+.cursor{display:inline-block;width:9px;height:16px;background:var(--acc);vertical-align:-2px;animation:blink 1s steps(1) infinite}
+.cycle{display:block;height:1.12em;overflow:hidden;line-height:1.12}
+.cycle-in{display:block;animation:cyc 10s ease-in-out infinite}
+.cycle-in span{display:block;height:1.12em}
+.live{animation:breathe 1.6s ease-in-out infinite}
+
+/* ---------- graphe d'incident (hero) ---------- */
+.nd{color:var(--acc);filter:drop-shadow(0 0 7px var(--acc))}
+.nd .box{fill:#10141B;stroke:currentColor;stroke-width:1.6}
+.nd .ic{fill:none;stroke:currentColor;stroke-width:1.7;stroke-linecap:round;stroke-linejoin:round}
+.nd .dot{fill:currentColor}
+.lbl{fill:#D9DEE7;font-family:'Space Grotesk',sans-serif;font-size:15px;font-weight:500;letter-spacing:.14em}
+.nd.red{color:#FF3B4E;filter:drop-shadow(0 0 9px #FF3B4E)}
+.nd.def{color:#3DDC97;filter:drop-shadow(0 0 7px #3DDC97)}
+.eg{fill:none;stroke:#2C313C;stroke-width:1.4}
+.eg.soft{stroke:#26303F;stroke-dasharray:3 6}
+.pl{fill:none;stroke-width:3.4;stroke-linecap:round;stroke-dasharray:14 220;stroke-dashoffset:14;opacity:0}
+.amb{fill:none;stroke:var(--acc);stroke-width:2;stroke-linecap:round;stroke-dasharray:8 220;stroke-dashoffset:8;opacity:.55;animation:amb 3.2s linear infinite}
+@keyframes amb{from{stroke-dashoffset:8}to{stroke-dashoffset:-100}}
+.loop{animation-duration:14s;animation-iteration-count:infinite;animation-timing-function:linear}
+@keyframes p1{0%,3%{stroke-dashoffset:14;opacity:0}4%{opacity:1}16%{stroke-dashoffset:-100;opacity:1}17%,100%{stroke-dashoffset:-100;opacity:0}}
+@keyframes p2{0%,22%{stroke-dashoffset:14;opacity:0}23%{opacity:1}36%{stroke-dashoffset:-100;opacity:1}37%,100%{stroke-dashoffset:-100;opacity:0}}
+@keyframes p3{0%,43%{stroke-dashoffset:14;opacity:0}44%{opacity:1}53%{stroke-dashoffset:-100;opacity:1}54%,100%{stroke-dashoffset:-100;opacity:0}}
+@keyframes p4{0%,58%{stroke-dashoffset:14;opacity:0}59%{opacity:1}65%{stroke-dashoffset:-100;opacity:1}66%,100%{stroke-dashoffset:-100;opacity:0}}
+.k1{animation-name:p1}.k2{animation-name:p2}.k3{animation-name:p3}.k4{animation-name:p4}
+@keyframes ws1{0%,17%{color:var(--acc);filter:drop-shadow(0 0 7px var(--acc))}19%,64%{color:#FF3B4E;filter:drop-shadow(0 0 11px #FF3B4E)}67%,100%{color:var(--acc);filter:drop-shadow(0 0 7px var(--acc))}}
+@keyframes dc{0%,36%{color:var(--acc);filter:drop-shadow(0 0 7px var(--acc))}38%,64%{color:#FF3B4E;filter:drop-shadow(0 0 11px #FF3B4E)}67%,100%{color:var(--acc);filter:drop-shadow(0 0 7px var(--acc))}}
+@keyframes siem{0%,44%{filter:drop-shadow(0 0 6px #3DDC97)}48%,62%{filter:drop-shadow(0 0 18px #3DDC97)}66%,100%{filter:drop-shadow(0 0 6px #3DDC97)}}
+@keyframes c2{0%,64%{opacity:1}68%,97%{opacity:.35}100%{opacity:1}}
+@keyframes cut{0%,65%{opacity:0}68%,96%{opacity:1}99%,100%{opacity:0}}
+.a-ws1{animation-name:ws1}.a-dc{animation-name:dc}.a-siem{animation-name:siem}.a-c2{animation-name:c2}.a-cut{animation-name:cut}
+/* statut */
+.st{position:absolute;left:0;top:0;white-space:nowrap;opacity:0}
+@keyframes s1{0%,17%{opacity:1}18%,99%{opacity:0}100%{opacity:1}}
+@keyframes s2{0%,17%{opacity:0}18%,42%{opacity:1}43%,100%{opacity:0}}
+@keyframes s3{0%,42%{opacity:0}43%,64%{opacity:1}65%,100%{opacity:0}}
+@keyframes s4{0%,64%{opacity:0}65%,98%{opacity:1}99%,100%{opacity:0}}
+.s1{animation-name:s1}.s2{animation-name:s2}.s3{animation-name:s3}.s4{animation-name:s4}
+/* journal */
+.lg{opacity:0}
+@keyframes g1{0%,5%{opacity:0;transform:translateX(-6px)}7%,96%{opacity:1;transform:none}99%,100%{opacity:0}}
+@keyframes g2{0%,19%{opacity:0;transform:translateX(-6px)}21%,96%{opacity:1;transform:none}99%,100%{opacity:0}}
+@keyframes g3{0%,35%{opacity:0;transform:translateX(-6px)}37%,96%{opacity:1;transform:none}99%,100%{opacity:0}}
+@keyframes g4{0%,47%{opacity:0;transform:translateX(-6px)}49%,96%{opacity:1;transform:none}99%,100%{opacity:0}}
+@keyframes g5{0%,54%{opacity:0;transform:translateX(-6px)}56%,96%{opacity:1;transform:none}99%,100%{opacity:0}}
+@keyframes g6{0%,62%{opacity:0;transform:translateX(-6px)}64%,96%{opacity:1;transform:none}99%,100%{opacity:0}}
+.g1{animation-name:g1}.g2{animation-name:g2}.g3{animation-name:g3}.g4{animation-name:g4}.g5{animation-name:g5}.g6{animation-name:g6}
+
+/* ---------- carte des projets ---------- */
+.ln{fill:none;stroke:#2C313C;stroke-width:1.3;vector-effect:non-scaling-stroke}
+.lp{fill:none;stroke-width:2.6;stroke-linecap:round;vector-effect:non-scaling-stroke;stroke-dasharray:10 220;stroke-dashoffset:10;opacity:.45;animation:lp 4.5s linear infinite}
+.lp.on{opacity:1;stroke-width:3.4;animation-duration:1.4s}
+@keyframes lp{from{stroke-dashoffset:10}to{stroke-dashoffset:-100}}
+.pn{background:transparent;border:0;padding:0;cursor:pointer;color:#D9DEE7}
+.pn .tile{transition:transform .25s ease,box-shadow .25s ease}
+.pn:hover .tile{transform:translateY(-3px)}
+.pn:focus-visible{outline:2px solid var(--acc);outline-offset:6px;border-radius:12px}
+.hub-ring{position:absolute;inset:0;border-radius:22px;border:1px solid var(--acc);animation:ring 2.8s ease-out infinite}
+.chips{display:none}
+@media (max-width: 760px){
+  .map{display:none !important}
+  .chips{display:flex !important}
+}
+
+/* ---------- divers ---------- */
+.nav-link{position:relative;color:#B7BFCC;padding:10px 0}
+.nav-link:hover{color:#FFFFFF}
+.nav-link:after{content:"";position:absolute;left:0;bottom:4px;height:1px;width:0;background:var(--acc);transition:width .25s ease}
+.nav-link:hover:after{width:100%}
+.btn{transition:transform .2s ease,box-shadow .2s ease,border-color .2s ease}
+.btn:hover{transform:translateY(-2px)}
+.btn-main:hover{box-shadow:0 0 24px var(--acc)}
+.btn-ghost:hover{border-color:var(--acc)}
+.card{transition:border-color .25s ease,transform .25s ease}
+.card:hover{border-color:#3A4252;transform:translateY(-3px)}
+.tnode{animation:breathe 2.4s ease-in-out infinite}
+@media (prefers-reduced-motion: reduce){
+  *{animation:none !important;transition:none !important}
+  .tl,.lg,.st.s4{opacity:1}
+  .pl{opacity:0}
+}
+</style>
+
+<style>#app{min-height:100vh}</style>
+</head>
+<body>
+<div id="app"></div>
+<template id="tpl">
+
+<div style="--acc: {{accent}}; width: 100%; box-sizing: border-box; background: #0E1013; color: #E7EAF0; font-family: 'Space Grotesk', sans-serif; font-size: 16px; line-height: 1.6; overflow: hidden">
+
+  <!-- ================= HERO ================= -->
+  <div class="grid-bg" style="position: relative; border-bottom: 1px solid #1E222A">
+    <div style="max-width: 1240px; margin: 0 auto; padding: 0 24px; box-sizing: border-box">
+
+      <div style="display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between; gap: 16px; padding: 26px 0">
+        <a href="#top" style="display: flex; align-items: center; gap: 12px; font-family: 'JetBrains Mono', monospace; font-size: 14px; color: #FFFFFF">
+          <span style="display: inline-flex; align-items: center; justify-content: center; width: 34px; height: 34px; border: 1.5px solid {{accent}}; border-radius: 9px; box-shadow: 0 0 14px {{accentGlow}}; font-weight: 600; font-size: 12px; color: {{accent}}">NE</span>
+          <span>nouhaila<span style="color: {{accent}}">@</span>soc<span style="color: #8E97A6">:~$</span> <span class="cursor"></span></span>
+        </a>
+        <div style="display: flex; flex-wrap: wrap; align-items: center; gap: 26px; font-size: 15px">
+          <a class="nav-link" href="#projets">{{t.nProj}}</a>
+          <a class="nav-link" href="#competences">{{t.nSkills}}</a>
+          <a class="nav-link" href="#ctf">CTF</a>
+          <a class="nav-link" href="#parcours">{{t.nPath}}</a>
+          <a class="nav-link" href="#contact">{{t.nContact}}</a>
+          <div role="group" aria-label="{{t.langLabel}}" style="display: inline-flex; border: 1px solid #343A46; border-radius: 9px; overflow: hidden; font-family: 'JetBrains Mono', monospace; font-size: 12px">
+            <button type="button" onClick="{{setFr}}" aria-pressed="{{isFr}}" style="min-width: 44px; min-height: 40px; padding: 0 12px; border: 0; cursor: pointer; background: {{frBg}}; color: {{frFg}}; font-weight: 600">FR</button>
+            <button type="button" onClick="{{setEn}}" aria-pressed="{{isEn}}" style="min-width: 44px; min-height: 40px; padding: 0 12px; border: 0; border-left: 1px solid #343A46; cursor: pointer; background: {{enBg}}; color: {{enFg}}; font-weight: 600">EN</button>
+          </div>
+        </div>
+      </div>
+
+      <div id="top" style="display: flex; flex-wrap: wrap; gap: 48px; align-items: center; padding: 44px 0 96px">
+
+        <div style="flex: 1 1 460px; min-width: 0; display: flex; flex-direction: column; gap: 26px">
+          <div class="tl" style="display: inline-flex; align-items: center; gap: 12px; align-self: flex-start; padding: 8px 15px; border: 1px solid #4A2228; background: #1A0F12; border-radius: 999px; font-family: 'JetBrains Mono', monospace; font-size: 12px; letter-spacing: 0.05em; color: #FFC2C8">
+            <span class="live" style="width: 8px; height: 8px; border-radius: 50%; background: #FF3B4E; box-shadow: 0 0 10px #FF3B4E"></span>
+            {{t.avail}}
+          </div>
+          <div class="tl" style="animation-delay: .1s; display: flex; flex-direction: column; gap: 6px">
+            <div style="font-family: 'JetBrains Mono', monospace; font-size: 14px; letter-spacing: 0.18em; text-transform: uppercase; color: #8E97A6">Nouhaila EL HAMAL</div>
+            <h1 style="margin: 0; font-weight: 700; font-size: clamp(36px, 4.4vw, 60px); line-height: 1.06; letter-spacing: -0.03em; color: #FFFFFF">
+              <span style="display: block">{{t.h1a}}</span>
+              <span style="display: block; color: #8E97A6; font-weight: 500">{{t.h1b}}</span>
+              <span class="cycle" style="color: {{accent}}; text-shadow: 0 0 28px {{accentGlow}}">
+                <span class="cycle-in">
+                  <span>{{t.w1}}</span>
+                  <span>{{t.w2}}</span>
+                  <span>{{t.w3}}</span>
+                  <span>{{t.w4}}</span>
+                  <span>{{t.w1}}</span>
+                </span>
+              </span>
+            </h1>
+          </div>
+          <p class="tl" style="animation-delay: .3s; margin: 0; max-width: 540px; font-size: 18px; line-height: 1.65; color: #B7BFCC">{{t.intro}}</p>
+          <div class="tl" style="animation-delay: .45s; display: flex; flex-wrap: wrap; gap: 8px">
+            <span style="font-family: 'JetBrains Mono', monospace; font-size: 12px; padding: 5px 11px; border: 1px solid #2C313C; border-radius: 6px; color: #D9DEE7">SOC</span>
+            <span style="font-family: 'JetBrains Mono', monospace; font-size: 12px; padding: 5px 11px; border: 1px solid #2C313C; border-radius: 6px; color: #D9DEE7">{{t.chipSec}}</span>
+            <span style="font-family: 'JetBrains Mono', monospace; font-size: 12px; padding: 5px 11px; border: 1px solid #2C313C; border-radius: 6px; color: #D9DEE7">DevSecOps</span>
+            <span style="font-family: 'JetBrains Mono', monospace; font-size: 12px; padding: 5px 11px; border: 1px solid #2C313C; border-radius: 6px; color: #D9DEE7">IAM</span>
+            <span style="font-family: 'JetBrains Mono', monospace; font-size: 12px; padding: 5px 11px; border: 1px solid #2C313C; border-radius: 6px; color: #D9DEE7">Pentest</span>
+            <span style="font-family: 'JetBrains Mono', monospace; font-size: 12px; padding: 5px 11px; border: 1px solid #2C313C; border-radius: 6px; color: #D9DEE7">{{t.chipDev}}</span>
+          </div>
+          <div class="tl" style="animation-delay: .6s; display: flex; flex-wrap: wrap; gap: 12px; padding-top: 4px">
+            <a class="btn btn-main" href="#projets" style="display: inline-flex; align-items: center; min-height: 50px; padding: 0 26px; background: {{accent}}; color: #06101F; font-weight: 600; font-size: 15px; border-radius: 8px">{{t.ctaProj}}</a>
+            <a class="btn btn-ghost" href="#contact" style="display: inline-flex; align-items: center; min-height: 50px; padding: 0 26px; border: 1px solid #343A46; color: #FFFFFF; font-weight: 500; font-size: 15px; border-radius: 8px">{{t.ctaContact}}</a>
+          </div>
+        </div>
+
+        <!-- Panneau incident -->
+        <div class="tl" style="animation-delay: .35s; flex: 1 1 520px; min-width: 0; box-sizing: border-box; border: 1px solid #22262E; background: rgba(14,16,19,.82); border-radius: 16px; overflow: hidden">
+          <div style="display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between; gap: 10px; padding: 14px 20px; border-bottom: 1px solid #22262E; font-family: 'JetBrains Mono', monospace; font-size: 12px; letter-spacing: 0.08em">
+            <div style="display: flex; align-items: center; gap: 10px; color: #D9DEE7">
+              <span class="live" style="width: 8px; height: 8px; border-radius: 50%; background: #3DDC97; box-shadow: 0 0 8px #3DDC97"></span>
+              SOCFORGE · REPLAY
+            </div>
+            <div style="position: relative; width: 190px; height: 18px; text-align: right">
+              <span class="st s1 loop" style="right: 0; left: auto; color: {{accent}}">{{t.st1}}</span>
+              <span class="st s2 loop" style="right: 0; left: auto; color: #FF6B7A">{{t.st2}}</span>
+              <span class="st s3 loop" style="right: 0; left: auto; color: #FFC85C">{{t.st3}}</span>
+              <span class="st s4 loop" style="right: 0; left: auto; color: #3DDC97">{{t.st4}}</span>
+            </div>
+          </div>
+
+          <div class="grid-bg" style="position: relative">
+            <svg viewBox="0 0 720 470" style="display: block; width: 100%; height: auto" role="img" aria-label="{{t.aria}}">
+              <path class="eg" d="M80,80 Q190,150 320,190"></path>
+              <path class="eg" d="M320,190 Q440,110 560,90"></path>
+              <path class="eg" d="M560,90 Q600,240 500,370"></path>
+              <path class="eg" d="M320,190 Q390,300 500,370"></path>
+              <path class="eg" d="M320,190 Q220,260 190,390"></path>
+              <path class="eg soft" d="M320,190 Q500,205 650,250"></path>
+              <path class="eg soft" d="M500,370 Q610,345 650,250"></path>
+              <path class="eg soft" d="M560,90 Q640,150 650,250"></path>
+
+              <path class="amb" pathLength="100" d="M190,390 Q220,260 320,190"></path>
+              <path class="amb" pathLength="100" style="animation-delay: -1.4s" d="M560,90 Q440,110 320,190"></path>
+              <path class="amb" pathLength="100" style="animation-delay: -2.2s; stroke: #3DDC97; opacity: .35" d="M560,90 Q640,150 650,250"></path>
+
+              <path class="pl loop k1" pathLength="100" style="stroke: #A66CFF; filter: drop-shadow(0 0 6px #A66CFF)" d="M80,80 Q190,150 320,190"></path>
+              <path class="pl loop k2" pathLength="100" style="stroke: #A66CFF; filter: drop-shadow(0 0 6px #A66CFF)" d="M320,190 Q390,300 500,370"></path>
+              <path class="pl loop k3" pathLength="100" style="stroke: #FFC85C; filter: drop-shadow(0 0 6px #FFC85C)" d="M320,190 Q500,205 650,250"></path>
+              <path class="pl loop k3" pathLength="100" style="stroke: #FFC85C; filter: drop-shadow(0 0 6px #FFC85C)" d="M500,370 Q610,345 650,250"></path>
+              <path class="pl loop k4" pathLength="100" style="stroke: #3DDC97; filter: drop-shadow(0 0 6px #3DDC97)" d="M650,250 Q500,205 320,190"></path>
+              <path class="pl loop k4" pathLength="100" style="stroke: #3DDC97; filter: drop-shadow(0 0 6px #3DDC97)" d="M650,250 Q610,345 500,370"></path>
+
+              <g class="loop a-cut" style="opacity: 0">
+                <path d="M80,80 Q190,150 320,190" style="fill: none; stroke: #FF3B4E; stroke-width: 1.6; stroke-dasharray: 3 6"></path>
+                <g transform="translate(205,146)">
+                  <circle r="13" style="fill: #1A0F12; stroke: #FF3B4E; stroke-width: 1.5"></circle>
+                  <path d="M-5,-5 L5,5 M5,-5 L-5,5" style="stroke: #FF3B4E; stroke-width: 2; stroke-linecap: round"></path>
+                </g>
+              </g>
+
+              <!-- C2 -->
+              <g class="loop a-c2">
+                <g class="nd red" transform="translate(80,80)">
+                  <rect class="box" x="-32" y="-32" width="64" height="64" rx="12"></rect>
+                  <g class="ic" transform="translate(-13,-13) scale(1.08)"><path d="M12 2 L22 7 L12 12 L2 7 Z"></path><path d="M2 12 L12 17 L22 12"></path><path d="M2 17 L12 22 L22 17"></path></g>
+                  <circle class="dot" cx="31" cy="-31" r="5.5"></circle>
+                  <text class="lbl" x="0" y="58" text-anchor="middle" style="fill: #D9DEE7; filter: none">C2</text>
+                </g>
+              </g>
+              <!-- WS1 -->
+              <g class="nd loop a-ws1" transform="translate(320,190)">
+                <rect class="box" x="-32" y="-32" width="64" height="64" rx="12"></rect>
+                <g class="ic" transform="translate(-13,-13) scale(1.08)"><rect x="2" y="3" width="20" height="13" rx="2"></rect><path d="M8 21 L16 21"></path><path d="M12 16 L12 21"></path></g>
+                <circle class="dot" cx="31" cy="-31" r="5.5"></circle>
+                <text class="lbl" x="0" y="58" text-anchor="middle">WS1</text>
+              </g>
+              <!-- MAIL -->
+              <g class="nd" transform="translate(560,90)">
+                <rect class="box" x="-32" y="-32" width="64" height="64" rx="12"></rect>
+                <g class="ic" transform="translate(-13,-13) scale(1.08)"><rect x="2" y="4" width="20" height="16" rx="2"></rect><path d="M2 6 L12 13 L22 6"></path></g>
+                <circle class="dot" cx="31" cy="-31" r="5.5"></circle>
+                <text class="lbl" x="0" y="58" text-anchor="middle">MAIL</text>
+              </g>
+              <!-- DC -->
+              <g class="nd loop a-dc" transform="translate(500,370)">
+                <rect class="box" x="-32" y="-32" width="64" height="64" rx="12"></rect>
+                <g class="ic" transform="translate(-13,-13) scale(1.08)"><rect x="3" y="3" width="18" height="8" rx="2"></rect><rect x="3" y="13" width="18" height="8" rx="2"></rect><path d="M7 7 L7.01 7"></path><path d="M7 17 L7.01 17"></path></g>
+                <circle class="dot" cx="31" cy="-31" r="5.5"></circle>
+                <text class="lbl" x="0" y="58" text-anchor="middle">DC</text>
+              </g>
+              <!-- SRV -->
+              <g class="nd" transform="translate(190,390)">
+                <rect class="box" x="-32" y="-32" width="64" height="64" rx="12"></rect>
+                <g class="ic" transform="translate(-13,-13) scale(1.08)"><rect x="3" y="3" width="18" height="8" rx="2"></rect><rect x="3" y="13" width="18" height="8" rx="2"></rect><path d="M7 7 L7.01 7"></path><path d="M7 17 L7.01 17"></path></g>
+                <circle class="dot" cx="31" cy="-31" r="5.5"></circle>
+                <text class="lbl" x="0" y="58" text-anchor="middle">SRV</text>
+              </g>
+              <!-- SIEM -->
+              <g class="nd def loop a-siem" transform="translate(650,250)">
+                <rect class="box" x="-32" y="-32" width="64" height="64" rx="12"></rect>
+                <g class="ic" transform="translate(-13,-13) scale(1.08)"><path d="M12 2 L20 5 L20 11 C20 16 16.5 20 12 22 C7.5 20 4 16 4 11 L4 5 Z"></path><path d="M8.5 12 L11 14.5 L15.5 9.5"></path></g>
+                <circle class="dot" cx="31" cy="-31" r="5.5"></circle>
+                <text class="lbl" x="0" y="58" text-anchor="middle">SIEM</text>
+              </g>
+            </svg>
+          </div>
+
+          <div style="border-top: 1px solid #22262E; padding: 14px 20px 16px; font-family: 'JetBrains Mono', monospace; font-size: 12.5px; line-height: 1.85; display: flex; flex-direction: column">
+            <div class="lg loop g1"><span style="color: #6F7887">00:01</span> <span style="color: #C79BFF">T1566</span> <span style="color: #C9CFD9">{{t.lg1}}</span></div>
+            <div class="lg loop g2"><span style="color: #6F7887">00:03</span> <span style="color: #C79BFF">T1059.001</span> <span style="color: #C9CFD9">{{t.lg2}}</span></div>
+            <div class="lg loop g3"><span style="color: #6F7887">00:05</span> <span style="color: #C79BFF">T1558.003</span> <span style="color: #C9CFD9">{{t.lg3}}</span></div>
+            <div class="lg loop g4"><span style="color: #6F7887">00:07</span> <span style="color: #FFC85C">WAZUH</span> <span style="color: #C9CFD9">{{t.lg4}}</span></div>
+            <div class="lg loop g5"><span style="color: #6F7887">00:08</span> <span style="color: #FFC85C">THEHIVE</span> <span style="color: #C9CFD9">{{t.lg5}}</span></div>
+            <div class="lg loop g6"><span style="color: #6F7887">00:09</span> <span style="color: #3DDC97">SHUFFLE</span> <span style="color: #C9CFD9">{{t.lg6}}</span></div>
+          </div>
+        </div>
+
+      </div>
+    </div>
+  </div>
+
+  <!-- ================= PROJETS ================= -->
+  <div id="projets" style="max-width: 1240px; margin: 0 auto; padding: 112px 24px 24px; box-sizing: border-box">
+    <div style="display: flex; flex-wrap: wrap; align-items: flex-end; justify-content: space-between; gap: 20px; margin-bottom: 36px">
+      <div style="display: flex; flex-direction: column; gap: 12px">
+        <div style="font-family: 'JetBrains Mono', monospace; font-size: 12px; letter-spacing: 0.16em; text-transform: uppercase; color: {{accent}}">{{t.s1k}}</div>
+        <h2 style="margin: 0; font-weight: 700; font-size: 42px; line-height: 1.12; letter-spacing: -0.02em; color: #FFFFFF">{{t.s1t}}</h2>
+        <p style="margin: 0; max-width: 600px; color: #B7BFCC">{{t.s1p}}</p>
+      </div>
+      <div style="display: flex; gap: 18px; font-family: 'JetBrains Mono', monospace; font-size: 12px; color: #B7BFCC">
+        <span style="display: inline-flex; align-items: center; gap: 8px"><span style="width: 10px; height: 10px; border-radius: 3px; border: 1.5px solid {{accent}}; box-shadow: 0 0 8px {{accent}}"></span>{{t.lgCyber}}</span>
+        <span style="display: inline-flex; align-items: center; gap: 8px"><span style="width: 10px; height: 10px; border-radius: 3px; border: 1.5px solid #A66CFF; box-shadow: 0 0 8px #A66CFF"></span>{{t.lgDev}}</span>
+      </div>
+    </div>
+
+    <div style="display: flex; flex-wrap: wrap; gap: 24px; align-items: stretch">
+
+      <!-- Carte -->
+      <div class="map grid-bg" style="position: relative; flex: 2 1 600px; min-width: 0; height: 620px; box-sizing: border-box; border: 1px solid #22262E; border-radius: 16px; overflow: hidden">
+        <svg viewBox="0 0 100 100" preserveAspectRatio="none" style="position: absolute; left: 0; top: 0; width: 100%; height: 100%" aria-hidden="true">
+          <path class="ln" d="M50,50 Q30,30 16,17"></path>
+          <path class="ln" d="M50,50 Q44,30 50,13"></path>
+          <path class="ln" d="M50,50 Q70,30 84,17"></path>
+          <path class="ln" d="M50,50 Q72,46 90,50"></path>
+          <path class="ln" d="M50,50 Q70,70 82,82"></path>
+          <path class="ln" d="M50,50 Q56,70 50,85"></path>
+          <path class="ln" d="M50,50 Q30,70 18,82"></path>
+          <path class="ln" d="M50,50 Q28,54 10,50"></path>
+          <path class="ln" style="stroke-dasharray: 1 2" d="M16,17 Q30,8 50,13"></path>
+          <path class="ln" style="stroke-dasharray: 1 2" d="M84,17 Q92,32 90,50"></path>
+          <path class="ln" style="stroke-dasharray: 1 2" d="M50,85 Q66,92 82,82"></path>
+
+          <path class="lp {{on.soc}}" pathLength="100" style="stroke: {{accent}}" d="M50,50 Q30,30 16,17"></path>
+          <path class="lp {{on.tomcat}}" pathLength="100" style="stroke: {{accent}}; animation-delay: -1s" d="M50,50 Q44,30 50,13"></path>
+          <path class="lp {{on.iam}}" pathLength="100" style="stroke: {{accent}}; animation-delay: -2s" d="M50,50 Q70,30 84,17"></path>
+          <path class="lp {{on.net}}" pathLength="100" style="stroke: {{accent}}; animation-delay: -3s" d="M50,50 Q72,46 90,50"></path>
+          <path class="lp {{on.cowork}}" pathLength="100" style="stroke: #A66CFF; animation-delay: -.5s" d="M50,50 Q70,70 82,82"></path>
+          <path class="lp {{on.glau}}" pathLength="100" style="stroke: #A66CFF; animation-delay: -1.5s" d="M50,50 Q56,70 50,85"></path>
+          <path class="lp {{on.campus}}" pathLength="100" style="stroke: #A66CFF; animation-delay: -2.5s" d="M50,50 Q30,70 18,82"></path>
+          <path class="lp {{on.conges}}" pathLength="100" style="stroke: #A66CFF; animation-delay: -3.5s" d="M50,50 Q28,54 10,50"></path>
+        </svg>
+
+        <!-- hub -->
+        <div style="position: absolute; left: 50%; top: 50%; width: 96px; height: 96px; transform: translate(-50%, -50%)">
+          <div class="hub-ring"></div>
+          <div style="position: relative; width: 100%; height: 100%; box-sizing: border-box; border-radius: 22px; border: 2px solid {{accent}}; background: #10141B; box-shadow: 0 0 26px {{accentGlow}}; display: flex; flex-direction: column; align-items: center; justify-content: center; gap: 2px">
+            <div style="font-family: 'JetBrains Mono', monospace; font-size: 20px; font-weight: 600; color: #FFFFFF">NE</div>
+            <div style="font-family: 'JetBrains Mono', monospace; font-size: 10px; letter-spacing: 0.12em; color: {{accent}}">HUB</div>
+          </div>
+        </div>
+
+        <sc-for list="{{nodes}}" as="n" hint-placeholder-count="8">
+          <button class="pn" type="button" onClick="{{ n.pick }}" aria-pressed="{{ n.selected }}" style="position: absolute; left: {{ n.x }}; top: {{ n.y }}; transform: translate(-50%, -32px); display: flex; flex-direction: column; align-items: center; gap: 10px">
+            <span class="tile" style="position: relative; display: flex; align-items: center; justify-content: center; width: 62px; height: 62px; box-sizing: border-box; border-radius: 13px; border: {{ n.bw }} solid {{ n.color }}; background: {{ n.bg }}; box-shadow: {{ n.shadow }}; color: {{ n.color }}">
+              <sc-if value="{{ n.iShield }}" hint-placeholder-val="{{ true }}"><svg width="28" height="28" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 2 L20 5 L20 11 C20 16 16.5 20 12 22 C7.5 20 4 16 4 11 L4 5 Z"></path></svg></sc-if>
+              <sc-if value="{{ n.iTarget }}" hint-placeholder-val="{{ false }}"><svg width="28" height="28" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="12" r="9"></circle><circle cx="12" cy="12" r="4"></circle><path d="M12 1 L12 5 M12 19 L12 23 M1 12 L5 12 M19 12 L23 12"></path></svg></sc-if>
+              <sc-if value="{{ n.iKey }}" hint-placeholder-val="{{ false }}"><svg width="28" height="28" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="8" cy="15" r="5"></circle><path d="M11.5 11.5 L21 2 M17 6 L20 9 M15 8 L17 10"></path></svg></sc-if>
+              <sc-if value="{{ n.iServer }}" hint-placeholder-val="{{ false }}"><svg width="28" height="28" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="3" y="3" width="18" height="8" rx="2"></rect><rect x="3" y="13" width="18" height="8" rx="2"></rect><path d="M7 7 L7.01 7 M7 17 L7.01 17"></path></svg></sc-if>
+              <sc-if value="{{ n.iCode }}" hint-placeholder-val="{{ false }}"><svg width="28" height="28" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M8 7 L3 12 L8 17 M16 7 L21 12 L16 17 M14 4 L10 20"></path></svg></sc-if>
+              <sc-if value="{{ n.iPipe }}" hint-placeholder-val="{{ false }}"><svg width="28" height="28" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="5" cy="6" r="2.5"></circle><circle cx="19" cy="6" r="2.5"></circle><circle cx="12" cy="18" r="2.5"></circle><path d="M7.5 6 L16.5 6 M6.3 8.2 L10.8 15.8 M17.7 8.2 L13.2 15.8"></path></svg></sc-if>
+              <sc-if value="{{ n.iEye }}" hint-placeholder-val="{{ false }}"><svg width="28" height="28" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M2 12 C5 6 9 4 12 4 C15 4 19 6 22 12 C19 18 15 20 12 20 C9 20 5 18 2 12 Z"></path><circle cx="12" cy="12" r="3"></circle></svg></sc-if>
+              <sc-if value="{{ n.iUser }}" hint-placeholder-val="{{ false }}"><svg width="28" height="28" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="9" cy="8" r="4"></circle><path d="M2 21 C2 17 5 15 9 15 C13 15 16 17 16 21"></path><path d="M17 4 L22 4 M17 8 L22 8 M19 12 L22 12"></path></svg></sc-if>
+              <span style="position: absolute; right: -5px; top: -5px; width: 10px; height: 10px; border-radius: 50%; background: {{ n.color }}; box-shadow: 0 0 8px {{ n.color }}"></span>
+            </span>
+            <span style="font-size: 13px; font-weight: 500; letter-spacing: 0.08em; text-transform: uppercase; white-space: nowrap; color: {{ n.labelColor }}">{{n.label}}</span>
+          </button>
+        </sc-for>
+      </div>
+
+      <!-- Liste (petit écran) -->
+      <div class="chips" style="flex: 1 1 100%; flex-wrap: wrap; gap: 10px">
+        <sc-for list="{{nodes}}" as="n" hint-placeholder-count="8">
+          <button type="button" onClick="{{ n.pick }}" aria-pressed="{{ n.selected }}" style="min-height: 44px; padding: 0 16px; border-radius: 10px; border: {{ n.bw }} solid {{ n.color }}; background: {{ n.bg }}; color: #FFFFFF; font-size: 14px; font-weight: 500; cursor: pointer">{{n.label}}</button>
+        </sc-for>
+      </div>
+
+      <!-- Détail -->
+      <div style="flex: 1 1 340px; min-width: 0; box-sizing: border-box; border: 1px solid #22262E; background: #12151B; border-radius: 16px; padding: 30px; display: flex; flex-direction: column; gap: 16px">
+        <div style="display: flex; flex-wrap: wrap; justify-content: space-between; align-items: baseline; gap: 10px; font-family: 'JetBrains Mono', monospace; font-size: 12px; letter-spacing: 0.06em; text-transform: uppercase">
+          <div style="color: {{cur.color}}">{{cur.code}} · {{cur.kind}}</div>
+          <div style="color: #8E97A6">{{cur.meta}}</div>
+        </div>
+        <h3 style="margin: 0; font-size: 28px; line-height: 1.2; font-weight: 700; letter-spacing: -0.01em; color: #FFFFFF">{{cur.title}}</h3>
+        <p style="margin: 0; color: #B7BFCC">{{cur.text}}</p>
+        <div style="display: flex; flex-direction: column; gap: 9px">
+          <sc-for list="{{cur.points}}" as="p" hint-placeholder-count="3">
+            <div style="display: flex; gap: 12px; align-items: baseline; font-size: 15px; color: #D9DEE7">
+              <span style="flex: 0 0 auto; font-family: 'JetBrains Mono', monospace; font-size: 12px; color: {{cur.color}}">&gt;</span>
+              <span>{{p.t}}</span>
+            </div>
+          </sc-for>
+        </div>
+        <div style="display: flex; flex-wrap: wrap; gap: 8px; padding-top: 4px">
+          <sc-for list="{{cur.tags}}" as="t" hint-placeholder-count="4">
+            <span style="font-family: 'JetBrains Mono', monospace; font-size: 12px; padding: 4px 10px; border: 1px solid #2C313C; color: #C9CFD9; border-radius: 6px">{{t.label}}</span>
+          </sc-for>
+        </div>
+        <div style="margin-top: auto; padding-top: 16px; border-top: 1px solid #22262E; display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between; gap: 12px; font-family: 'JetBrains Mono', monospace; font-size: 12px; color: #8E97A6">
+          <span>{{cur.status}}</span>
+          <sc-if value="{{cur.hasLink}}" hint-placeholder-val="{{ false }}">
+            <a class="btn btn-ghost" href="{{cur.link}}" target="_blank" rel="noopener" style="display: inline-flex; align-items: center; min-height: 44px; padding: 0 16px; border: 1px solid #343A46; border-radius: 8px; color: #FFFFFF">{{t.repo}}</a>
+          </sc-if>
+        </div>
+      </div>
+
+    </div>
+  </div>
+
+  <!-- ================= COMPETENCES ================= -->
+  <div id="competences" style="max-width: 1240px; margin: 0 auto; padding: 112px 24px 24px; box-sizing: border-box">
+    <div style="display: flex; flex-direction: column; gap: 12px; margin-bottom: 36px">
+      <div style="font-family: 'JetBrains Mono', monospace; font-size: 12px; letter-spacing: 0.16em; text-transform: uppercase; color: {{accent}}">{{t.s2k}}</div>
+      <h2 style="margin: 0; font-weight: 700; font-size: 42px; line-height: 1.12; letter-spacing: -0.02em; color: #FFFFFF">{{t.nSkills}}</h2>
+      <p style="margin: 0; max-width: 600px; color: #B7BFCC">{{t.s2p}}</p>
+    </div>
+
+    <div style="display: grid; grid-template-columns: repeat(auto-fit, minmax(270px, 1fr)); gap: 18px">
+      <sc-for list="{{skills}}" as="s" hint-placeholder-count="6">
+        <div class="card" style="box-sizing: border-box; border: 1px solid #22262E; background: #12151B; border-radius: 14px; padding: 24px; display: flex; flex-direction: column; gap: 16px">
+          <div style="display: flex; align-items: center; gap: 14px">
+            <span style="display: inline-flex; align-items: center; justify-content: center; width: 42px; height: 42px; border-radius: 10px; border: 1.5px solid {{s.color}}; box-shadow: 0 0 12px {{s.glow}}; font-family: 'JetBrains Mono', monospace; font-size: 12px; font-weight: 600; color: {{s.color}}">{{s.port}}</span>
+            <div style="display: flex; flex-direction: column">
+              <span style="font-size: 18px; font-weight: 600; color: #FFFFFF">{{s.title}}</span>
+              <span style="font-family: 'JetBrains Mono', monospace; font-size: 11px; letter-spacing: 0.1em; color: #8E97A6">{{s.svc}} · open</span>
+            </div>
+          </div>
+          <div style="display: flex; flex-wrap: wrap; gap: 7px">
+            <sc-for list="{{s.items}}" as="i" hint-placeholder-count="5">
+              <span style="font-size: 13px; padding: 4px 10px; border-radius: 6px; background: #181C24; color: #D9DEE7">{{i.l}}</span>
+            </sc-for>
+          </div>
+        </div>
+      </sc-for>
+    </div>
+
+    <!-- Certifications -->
+    <div id="certifications" style="display: flex; flex-direction: column; gap: 10px; margin: 64px 0 22px">
+      <div style="font-family: 'JetBrains Mono', monospace; font-size: 12px; letter-spacing: 0.16em; text-transform: uppercase; color: {{accent}}">{{t.s21k}}</div>
+      <h3 style="margin: 0; font-weight: 700; font-size: 30px; line-height: 1.15; letter-spacing: -0.02em; color: #FFFFFF">{{t.certs}}</h3>
+    </div>
+    <div style="display: grid; grid-template-columns: repeat(auto-fit, minmax(300px, 1fr)); gap: 16px">
+      <sc-for list="{{certs}}" as="c" hint-placeholder-count="6">
+        <div class="card" style="box-sizing: border-box; display: flex; align-items: center; gap: 16px; padding: 20px 22px; border: 1px solid {{c.border}}; background: {{c.bg}}; border-radius: 14px">
+          <span style="flex: 0 0 auto; display: inline-flex; align-items: center; justify-content: center; width: 46px; height: 46px; border-radius: 12px; border: 1.5px solid {{c.color}}; box-shadow: 0 0 14px {{c.glow}}; color: {{c.color}}"><svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="9" r="6"></circle><path d="M8.5 14 L7 22 L12 19 L17 22 L15.5 14"></path></svg></span>
+          <div style="flex: 1 1 auto; min-width: 0; display: flex; flex-direction: column; gap: 2px">
+            <span style="font-size: 16px; font-weight: 600; line-height: 1.3; color: #FFFFFF">{{c.name}}</span>
+            <span style="font-family: 'JetBrains Mono', monospace; font-size: 12px; color: #9AA3B2">{{c.meta}}</span>
+          </div>
+          <sc-if value="{{c.hasLink}}" hint-placeholder-val="{{ true }}">
+            <a class="btn btn-ghost" href="{{c.link}}" target="_blank" rel="noopener" aria-label="{{c.aria}}" style="flex: 0 0 auto; display: inline-flex; align-items: center; gap: 6px; min-height: 44px; padding: 0 14px; border: 1px solid #343A46; border-radius: 8px; font-size: 13px; color: #FFFFFF">{{t.verify}}<svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M7 17 L17 7 M9 7 L17 7 L17 15"></path></svg></a>
+          </sc-if>
+        </div>
+      </sc-for>
+    </div>
+  </div>
+
+  <!-- ================= CTF ================= -->
+  <div id="ctf" style="max-width: 1240px; margin: 0 auto; padding: 112px 24px 24px; box-sizing: border-box">
+    <div style="display: flex; flex-direction: column; gap: 12px; margin-bottom: 36px">
+      <div style="font-family: 'JetBrains Mono', monospace; font-size: 12px; letter-spacing: 0.16em; text-transform: uppercase; color: {{accent}}">03 // Scoreboard</div>
+      <h2 style="margin: 0; font-weight: 700; font-size: 42px; line-height: 1.12; letter-spacing: -0.02em; color: #FFFFFF">{{t.s3t}}</h2>
+      <p style="margin: 0; max-width: 620px; color: #B7BFCC">{{t.s3p}}</p>
+    </div>
+
+    <div style="display: grid; grid-template-columns: repeat(auto-fit, minmax(220px, 1fr)); gap: 16px; margin-bottom: 18px">
+      <div class="card" style="box-sizing: border-box; padding: 24px; border: 1px solid #4A3A1A; background: #17130B; border-radius: 14px; display: flex; flex-direction: column; gap: 6px">
+        <span style="font-family: 'JetBrains Mono', monospace; font-size: 40px; font-weight: 600; line-height: 1.1; color: #FFC85C; text-shadow: 0 0 22px rgba(255,200,92,.45)">#1</span>
+        <span style="font-size: 15px; color: #E7EAF0">FST Marrakech</span>
+        <span style="font-family: 'JetBrains Mono', monospace; font-size: 12px; color: #9AA3B2">Academia Cyber Competition 2026</span>
+      </div>
+      <div class="card" style="box-sizing: border-box; padding: 24px; border: 1px solid #22262E; background: #12151B; border-radius: 14px; display: flex; flex-direction: column; gap: 6px">
+        <span style="font-family: 'JetBrains Mono', monospace; font-size: 40px; font-weight: 600; line-height: 1.1; color: {{accent}}; text-shadow: 0 0 22px {{accentGlow}}">62<span style="font-size: 20px; color: #8E97A6"> / 1071</span></span>
+        <span style="font-size: 15px; color: #E7EAF0">{{t.ctfTeams}}</span>
+        <span style="font-family: 'JetBrains Mono', monospace; font-size: 12px; color: #9AA3B2">DGSSI · 2026</span>
+      </div>
+      <div class="card" style="box-sizing: border-box; padding: 24px; border: 1px solid #22262E; background: #12151B; border-radius: 14px; display: flex; flex-direction: column; gap: 6px">
+        <span style="font-family: 'JetBrains Mono', monospace; font-size: 40px; font-weight: 600; line-height: 1.1; color: {{accent}}; text-shadow: 0 0 22px {{accentGlow}}">35<span style="font-size: 20px; color: #8E97A6"> / 194</span></span>
+        <span style="font-size: 15px; color: #E7EAF0">{{t.ctfInst}}</span>
+        <span style="font-family: 'JetBrains Mono', monospace; font-size: 12px; color: #9AA3B2">DGSSI · 2026</span>
+      </div>
+      <div class="card" style="box-sizing: border-box; padding: 24px; border: 1px solid #2E2440; background: #15111C; border-radius: 14px; display: flex; flex-direction: column; gap: 6px">
+        <span style="font-family: 'JetBrains Mono', monospace; font-size: 40px; font-weight: 600; line-height: 1.1; color: #A66CFF; text-shadow: 0 0 22px rgba(166,108,255,.45)">8<span style="font-size: 20px; color: #8E97A6">{{t.ord8}}</span></span>
+        <span style="font-size: 15px; color: #E7EAF0">{{t.ctfPlace}}</span>
+        <span style="font-family: 'JetBrains Mono', monospace; font-size: 12px; color: #9AA3B2">ST4FIT</span>
+      </div>
+    </div>
+
+    <div style="border: 1px solid #22262E; background: #12151B; border-radius: 14px; overflow: hidden">
+      <div style="padding: 14px 22px; border-bottom: 1px solid #22262E; font-family: 'JetBrains Mono', monospace; font-size: 13px; color: #E7EAF0"><span style="color: {{accent}}">$</span> cat scoreboard.log</div>
+      <div style="padding: 10px 8px; display: flex; flex-direction: column">
+        <div style="display: flex; flex-wrap: wrap; gap: 6px 22px; align-items: baseline; padding: 14px 16px">
+          <span style="flex: 0 0 120px; font-family: 'JetBrains Mono', monospace; font-size: 13px; color: #8E97A6">2026</span>
+          <span style="flex: 0 0 90px; font-family: 'JetBrains Mono', monospace; font-size: 12px; letter-spacing: 0.1em; color: #FFC85C">DGSSI</span>
+          <div style="flex: 1 1 380px; min-width: 0; display: flex; flex-direction: column; gap: 2px">
+            <span style="font-size: 17px; font-weight: 600; color: #FFFFFF">Academia Cyber Competition 2026</span>
+            <span style="color: #B7BFCC">{{t.ctfR1}}</span>
+          </div>
+        </div>
+        <div style="display: flex; flex-wrap: wrap; gap: 6px 22px; align-items: baseline; padding: 14px 16px; border-top: 1px solid #1B1E25">
+          <span style="flex: 0 0 120px; font-family: 'JetBrains Mono', monospace; font-size: 13px; color: #8E97A6">2025 – 2026</span>
+          <span style="flex: 0 0 90px; font-family: 'JetBrains Mono', monospace; font-size: 12px; letter-spacing: 0.1em; color: #A66CFF">ST4FIT</span>
+          <div style="flex: 1 1 380px; min-width: 0; display: flex; flex-direction: column; gap: 2px">
+            <span style="font-size: 17px; font-weight: 600; color: #FFFFFF">{{t.ctfT2}}</span>
+            <span style="color: #B7BFCC">{{t.ctfR2}}</span>
+          </div>
+        </div>
+        <div style="display: flex; flex-wrap: wrap; gap: 6px 22px; align-items: baseline; padding: 14px 16px; border-top: 1px solid #1B1E25">
+          <span style="flex: 0 0 120px; font-family: 'JetBrains Mono', monospace; font-size: 13px; color: #8E97A6">2025 – 2026</span>
+          <span style="flex: 0 0 90px; font-family: 'JetBrains Mono', monospace; font-size: 12px; letter-spacing: 0.1em; color: {{accent}}">SECDOJO</span>
+          <div style="flex: 1 1 380px; min-width: 0; display: flex; flex-direction: column; gap: 2px">
+            <span style="font-size: 17px; font-weight: 600; color: #FFFFFF">{{t.ctfT3}}</span>
+            <span style="color: #B7BFCC">{{t.ctfR3}}</span>
+          </div>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <!-- ================= PARCOURS ================= -->
+  <div id="parcours" style="max-width: 1240px; margin: 0 auto; padding: 112px 24px 24px; box-sizing: border-box">
+    <div style="display: flex; flex-direction: column; gap: 12px; margin-bottom: 40px">
+      <div style="font-family: 'JetBrains Mono', monospace; font-size: 12px; letter-spacing: 0.16em; text-transform: uppercase; color: {{accent}}">{{t.s4k}}</div>
+      <h2 style="margin: 0; font-weight: 700; font-size: 42px; line-height: 1.12; letter-spacing: -0.02em; color: #FFFFFF">{{t.nPath}}</h2>
+    </div>
+
+    <div style="position: relative; padding-left: 40px">
+      <div style="position: absolute; left: 11px; top: 8px; bottom: 8px; width: 2px; background: #22262E"></div>
+      <div style="display: flex; flex-direction: column; gap: 30px">
+        <sc-for list="{{timeline}}" as="e" hint-placeholder-count="6">
+          <div style="position: relative; display: flex; flex-wrap: wrap; gap: 6px 28px; align-items: baseline">
+            <span class="{{e.cls}}" style="position: absolute; left: -38px; top: 4px; width: 20px; height: 20px; box-sizing: border-box; border-radius: 6px; border: 1.5px solid {{e.color}}; background: #10141B; box-shadow: 0 0 12px {{e.color}}"></span>
+            <span style="flex: 0 0 150px; font-family: 'JetBrains Mono', monospace; font-size: 13px; color: #8E97A6">{{e.date}}</span>
+            <div style="flex: 1 1 420px; min-width: 0; display: flex; flex-direction: column; gap: 4px">
+              <div style="display: flex; flex-wrap: wrap; align-items: baseline; gap: 10px">
+                <span style="font-family: 'JetBrains Mono', monospace; font-size: 11px; letter-spacing: 0.12em; color: {{e.color}}">{{e.tag}}</span>
+                <span style="font-size: 19px; font-weight: 600; color: #FFFFFF">{{e.title}}</span>
+              </div>
+              <span style="color: #B7BFCC">{{e.text}}</span>
+            </div>
+          </div>
+        </sc-for>
+      </div>
+    </div>
+  </div>
+
+  <!-- ================= CONTACT ================= -->
+  <div id="contact" style="max-width: 1240px; margin: 0 auto; padding: 112px 24px 72px; box-sizing: border-box">
+    <div class="grid-bg" style="border: 1px solid #4A2228; border-radius: 18px; overflow: hidden">
+      <div style="display: flex; flex-wrap: wrap; align-items: center; gap: 12px; padding: 14px 26px; background: #1A0F12; border-bottom: 1px solid #4A2228; font-family: 'JetBrains Mono', monospace; font-size: 12px; letter-spacing: 0.1em; color: #FFC2C8">
+        <span class="live" style="width: 8px; height: 8px; border-radius: 50%; background: #FF3B4E; box-shadow: 0 0 10px #FF3B4E"></span>
+        <span>{{t.alert}}</span>
+        <span style="color: #8E97A6">{{t.prio}}</span>
+      </div>
+      <div style="padding: 44px 32px; display: flex; flex-wrap: wrap; gap: 40px; align-items: center; justify-content: space-between">
+        <div style="flex: 2 1 440px; min-width: 0; display: flex; flex-direction: column; gap: 24px">
+          <div style="font-family: 'JetBrains Mono', monospace; font-size: 12px; letter-spacing: 0.16em; text-transform: uppercase; color: {{accent}}">05 // Contact</div>
+          <h2 style="margin: 0; font-weight: 700; font-size: clamp(30px, 3.6vw, 44px); line-height: 1.12; letter-spacing: -0.02em; color: #FFFFFF">{{t.cTitle}}</h2>
+          <div style="display: flex; flex-wrap: wrap; gap: 16px 44px; font-family: 'JetBrains Mono', monospace; font-size: 13px">
+            <div style="display: flex; flex-direction: column; gap: 2px"><span style="color: #8E97A6">{{t.cStart}}</span><span style="color: #E7EAF0">{{t.cStartV}}</span></div>
+            <div style="display: flex; flex-direction: column; gap: 2px"><span style="color: #8E97A6">{{t.cDur}}</span><span style="color: #E7EAF0">{{t.cDurV}}</span></div>
+            <div style="display: flex; flex-direction: column; gap: 2px"><span style="color: #8E97A6">{{t.cLoc}}</span><span style="color: #E7EAF0">{{t.cLocV}}</span></div>
+            <div style="display: flex; flex-direction: column; gap: 2px"><span style="color: #8E97A6">{{t.cDom}}</span><span style="color: #E7EAF0">{{t.cDomV}}</span></div>
+          </div>
+        </div>
+        <div style="flex: 1 1 300px; min-width: 0; display: flex; flex-direction: column; gap: 12px">
+          <a class="btn btn-main" href="mailto:nouhailaelhamal96@gmail.com" style="display: flex; align-items: center; justify-content: center; min-height: 52px; padding: 0 22px; background: {{accent}}; color: #06101F; font-weight: 600; font-size: 15px; border-radius: 8px; text-align: center">nouhailaelhamal96@gmail.com</a>
+          <a class="btn btn-ghost" href="tel:+212671881495" style="display: flex; align-items: center; justify-content: center; gap: 10px; min-height: 52px; padding: 0 22px; border: 1px solid #343A46; color: #FFFFFF; font-weight: 500; font-size: 15px; border-radius: 8px"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M22 16.9v3a2 2 0 0 1-2.2 2 19.8 19.8 0 0 1-8.6-3.1 19.5 19.5 0 0 1-6-6A19.8 19.8 0 0 1 2.1 4.2 2 2 0 0 1 4.1 2h3a2 2 0 0 1 2 1.7c.1.9.4 1.8.7 2.7a2 2 0 0 1-.5 2.1L8 9.8a16 16 0 0 0 6 6l1.3-1.3a2 2 0 0 1 2.1-.4c.9.3 1.8.6 2.7.7a2 2 0 0 1 1.7 2z"></path></svg>+212 6 71 88 14 95</a>
+          <a class="btn btn-ghost" href="https://github.com/nouhaila2030" target="_blank" rel="noopener" style="display: flex; align-items: center; justify-content: center; min-height: 52px; padding: 0 22px; border: 1px solid #343A46; color: #FFFFFF; font-weight: 500; font-size: 15px; border-radius: 8px">GitHub · nouhaila2030</a>
+          <a class="btn btn-ghost" href="https://www.linkedin.com/in/nouhaila-el-hamal-972805293/" target="_blank" rel="noopener" style="display: flex; align-items: center; justify-content: center; min-height: 52px; padding: 0 22px; border: 1px solid #343A46; color: #FFFFFF; font-weight: 500; font-size: 15px; border-radius: 8px">LinkedIn · nouhaila-el-hamal</a>
+        </div>
+      </div>
+    </div>
+    <div style="display: flex; flex-wrap: wrap; justify-content: space-between; gap: 12px; padding-top: 30px; font-family: 'JetBrains Mono', monospace; font-size: 12px; color: #8E97A6">
+      <span>Nouhaila EL HAMAL · FST Marrakech</span>
+      <span>{{t.foot}}</span>
+    </div>
+  </div>
+
+</div>
+</template>
+<noscript><p style="color:#fff;font-family:sans-serif;padding:24px">Ce portfolio a besoin de JavaScript. Contact : nouhailaelhamal96@gmail.com · +212 6 71 88 14 95</p></noscript>
+<script>
+(function () {
+  class DCLogic {
+    constructor() { this.props = {}; this.state = {}; }
+    setState(p) { this.state = Object.assign({}, this.state, p); schedule(); }
+    forceUpdate() { schedule(); }
+  }
+  window.DCLogic = DCLogic;
+  
+class Component extends DCLogic {
+renderVals() {
+  const acc = this.props.accent ?? '#2F86FF';
+  const pur = '#A66CFF';
+  const st = this.state || {};
+  const sel = st.sel || 'soc';
+  const lang = st.lang || 'fr';
+  const en = lang === 'en';
+  const L = (f, e) => (en ? e : f);
+  const TT = {"nProj": {"fr": "Projets", "en": "Projects"}, "nSkills": {"fr": "Compétences", "en": "Skills"}, "nPath": {"fr": "Parcours", "en": "Journey"}, "nContact": {"fr": "Contact", "en": "Contact"}, "avail": {"fr": "Disponible · PFE de 6 mois dès février 2027", "en": "Available · 6-month final-year internship from February 2027"}, "h1a": {"fr": "Ingénieure en sécurité des systèmes d’information.", "en": "Information Systems Security Engineer."}, "h1b": {"fr": "J'aime", "en": "I love to"}, "w1": {"fr": "détecter.", "en": "detect."}, "w2": {"fr": "investiguer.", "en": "investigate."}, "w3": {"fr": "sécuriser.", "en": "secure."}, "w4": {"fr": "automatiser.", "en": "automate."}, "intro": {"fr": "Élève ingénieure en dernière année de Sécurité de l’Information et des Technologies à la FST de Marrakech. Je transforme les attaques en détections : je construis des SOC et des labs d’identité de A à Z, je teste la sécurité des applications web et mobiles pour les rendre plus sûres, et je livre du code sécurisé avec des pipelines DevSecOps. Certifiée SOC Level 1 (TryHackMe).", "en": "Final-year Information and Technology Security engineering student at FST Marrakech. I turn attacks into detections: I build SOCs and identity labs from scratch, test web and mobile apps to make them safer, and ship secure code through DevSecOps pipelines. TryHackMe SOC Level 1 certified."}, "chipSec": {"fr": "Sécurité des SI", "en": "Information security"}, "chipDev": {"fr": "Dev · Cloud · IA", "en": "Dev · Cloud · AI"}, "ctaProj": {"fr": "Explorer mes projets", "en": "Explore my projects"}, "ctaContact": {"fr": "Me contacter", "en": "Contact me"}, "st1": {"fr": "ÉTAT : SURVEILLANCE", "en": "STATUS: MONITORING"}, "st2": {"fr": "ÉTAT : COMPROMISSION", "en": "STATUS: COMPROMISED"}, "st3": {"fr": "ÉTAT : DÉTECTION", "en": "STATUS: DETECTED"}, "st4": {"fr": "ÉTAT : CONTENU", "en": "STATUS: CONTAINED"}, "lg1": {"fr": "lien piégé ouvert sur WS1", "en": "malicious link opened on WS1"}, "lg2": {"fr": "PowerShell lancé sur WS1", "en": "PowerShell executed on WS1"}, "lg3": {"fr": "Kerberoasting vers le DC", "en": "Kerberoasting against the DC"}, "lg4": {"fr": "alerte corrélée avec Suricata", "en": "alert correlated with Suricata"}, "lg5": {"fr": "cas ouvert, enrichi avec MISP et Cortex", "en": "case opened, enriched with MISP and Cortex"}, "lg6": {"fr": "WS1 isolé, IP du C2 bloquée", "en": "WS1 isolated, C2 IP blocked"}, "s1k": {"fr": "01 // Topologie", "en": "01 // Topology"}, "s1t": {"fr": "Mes projets, en réseau", "en": "My projects, as a network"}, "s1p": {"fr": "Chaque nœud est un projet. Clique dessus pour voir ce que j'ai fait et avec quels outils.", "en": "Each node is a project. Click one to see what I did and which tools I used."}, "lgCyber": {"fr": "Cybersécurité", "en": "Cybersecurity"}, "lgDev": {"fr": "Dev sécurisé", "en": "Secure development"}, "repo": {"fr": "Voir le dépôt GitHub", "en": "View the GitHub repo"}, "s2k": {"fr": "02 // Services exposés", "en": "02 // Exposed services"}, "s2p": {"fr": "Les outils que j'ai vraiment utilisés, en stage, en projet ou en TP.", "en": "Tools I have actually used, in internships, projects and labs."}, "s21k": {"fr": "02.1 // Certificats vérifiables", "en": "02.1 // Verifiable certificates"}, "verify": {"fr": "Vérifier", "en": "Verify"}, "s3t": {"fr": "Compétitions CTF", "en": "CTF competitions"}, "s3p": {"fr": "Mes participations à des compétitions de cybersécurité depuis 2025 : SecDojo, DGSSI et ST4FIT.", "en": "Cybersecurity competitions I have taken part in since 2025: SecDojo, DGSSI and ST4FIT."}, "ctfTeams": {"fr": "équipes au classement national", "en": "teams in the national ranking"}, "ctfInst": {"fr": "établissements", "en": "institutions"}, "ctfPlace": {"fr": "place, équipe DarkPacket", "en": "place, team DarkPacket"}, "ctfR1": {"fr": "1re équipe de la FST Marrakech, 62e sur 1071 équipes et 35e sur 194 établissements.", "en": "Top team from FST Marrakech: 62nd of 1,071 teams and 35th of 194 institutions."}, "ctfT2": {"fr": "CTF ST4FIT, équipe DarkPacket", "en": "ST4FIT CTF, team DarkPacket"}, "ctfR2": {"fr": "8e place. 8 labs résolus en défensif, offensif et Active Directory.", "en": "8th place. 8 labs solved across defensive, offensive and Active Directory."}, "ctfT3": {"fr": "Compétitions CTF SecDojo", "en": "SecDojo CTF competitions"}, "ctfR3": {"fr": "Participation aux compétitions de cybersécurité organisées sur la plateforme SecDojo.", "en": "Took part in cybersecurity competitions hosted on the SecDojo platform."}, "s4k": {"fr": "04 // Journal", "en": "04 // Log"}, "alert": {"fr": "ALERTE OUVERTE", "en": "OPEN ALERT"}, "prio": {"fr": "PFE-2027 · priorité haute", "en": "PFE-2027 · high priority"}, "cTitle": {"fr": "Vous cherchez une stagiaire PFE en cybersécurité ? Prenez le ticket.", "en": "Looking for a cybersecurity intern for a final-year project? Take the ticket."}, "cStart": {"fr": "Début", "en": "Start"}, "cStartV": {"fr": "Février 2027", "en": "February 2027"}, "cDur": {"fr": "Durée", "en": "Duration"}, "cDurV": {"fr": "6 mois", "en": "6 months"}, "cLoc": {"fr": "Lieu", "en": "Location"}, "cLocV": {"fr": "Tout le Maroc · Casablanca, Rabat", "en": "Anywhere in Morocco · Casablanca, Rabat"}, "cDom": {"fr": "Domaines", "en": "Fields"}, "cDomV": {"fr": "SOC · Sécurité SI · DevSecOps · IAM", "en": "SOC · Information security · DevSecOps · IAM"}, "foot": {"fr": "Le graphe du haut est une simulation rejouée en boucle.", "en": "The graph at the top is a simulation played on a loop."}, "ord8": {"fr": "e", "en": "th"}, "certs": {"fr": "Certifications", "en": "Certifications"}, "aria": {"fr": "Graphe animé : un attaquant compromet un poste puis le contrôleur de domaine, le SIEM détecte l’attaque et isole les machines", "en": "Animated graph: an attacker compromises a workstation and then the domain controller; the SIEM detects the attack and isolates the machines"}, "langLabel": {"fr": "Langue", "en": "Language"}};
+  const t = {};
+  Object.keys(TT).forEach((k) => { t[k] = en ? TT[k].en : TT[k].fr; });
+  const defs = [
+    { id: 'soc', x: '16%', y: '17%', icon: 'Shield', cyber: true, code: 'PRJ-01', label: 'SOCForge',
+      kind: L('Stage · Ménara Holding', 'Internship · Ménara Holding'), meta: '07–09/2026',
+      title: L('SOCForge, un lab SOC complet', 'SOCForge, a full SOC lab'),
+      text: L('Pendant mon stage à la DSI de Ménara Holding, j’ai monté un SOC complet sur ma propre machine (VirtualBox), sans lien avec l’infrastructure de l’entreprise.',
+              'During my internship in Ménara Holding’s IT department, I built a complete SOC on my own machine (VirtualBox), fully separate from the company’s infrastructure.'),
+      points: [
+        L('SIEM Wazuh et IDS Suricata, avec mes propres règles de détection mappées sur MITRE ATT&CK', 'Wazuh SIEM and Suricata IDS, with my own detection rules mapped to MITRE ATT&CK'),
+        L('Gestion des incidents avec TheHive et Cortex, renseignement sur les menaces avec MISP et OpenCTI, automatisation avec Shuffle', 'Incident handling with TheHive and Cortex, threat intelligence with MISP and OpenCTI, automation with Shuffle'),
+        L('Scénarios d’attaque (scan Nmap, brute force SSH et RDP avec Hydra, Atomic Red Team) suivis de la détection jusqu’au traitement', 'Attack scenarios (Nmap scan, SSH and RDP brute force with Hydra, Atomic Red Team) followed from detection to response')
+      ],
+      tags: ['Wazuh', 'Suricata', 'TheHive', 'Cortex', 'MISP', 'OpenCTI', 'Shuffle', 'Docker'],
+      status: L('Terminé · dépôt public', 'Completed · public repo'), link: 'https://github.com/nouhaila2030/soc-lab-threat-intel-response' },
+    { id: 'tomcat', x: '50%', y: '13%', icon: 'Target', cyber: true, code: 'PRJ-02', label: L('Audit Tomcat', 'Tomcat audit'),
+      kind: 'Pentest', meta: '07–09/2026',
+      title: L('Audit et test d’intrusion Apache Tomcat', 'Apache Tomcat audit and penetration test'),
+      text: L('Deuxième partie de mon stage : un pentest méthodique d’un serveur Tomcat, avec mapping MITRE ATT&CK et recommandations de durcissement.',
+              'Second part of my internship: a methodical pentest of a Tomcat server, with MITRE ATT&CK mapping and hardening recommendations.'),
+      points: [
+        L('Reconnaissance avec Nmap, exploitation avec Metasploit', 'Reconnaissance with Nmap, exploitation with Metasploit'),
+        L('CVE testées : Ghostcat (CVE-2020-1938), CVE-2017-12615, Struts2 OGNL (CVE-2017-5638)', 'CVEs tested: Ghostcat (CVE-2020-1938), CVE-2017-12615, Struts2 OGNL (CVE-2017-5638)'),
+        L('Tentative d’élévation de privilèges et plan de durcissement', 'Privilege escalation attempt and hardening plan')
+      ],
+      tags: ['Nmap', 'Metasploit', 'CVE', 'MITRE ATT&CK', 'Kali Linux'],
+      status: L('Terminé · dépôt public', 'Completed · public repo'), link: 'https://github.com/nouhaila2030/apache-tomcat-security-audit' },
+    { id: 'iam', x: '84%', y: '17%', icon: 'Key', cyber: true, code: 'PRJ-03', label: 'IdentityFabric',
+      kind: L('Homelab IAM', 'IAM homelab'), meta: L('En cours', 'In progress'),
+      title: L('IdentityFabric, un lab Active Directory', 'IdentityFabric, an Active Directory lab'),
+      text: L('Mon lab d’identité personnel : un domaine Active Directory isolé pour pratiquer l’IAM et les attaques sur l’AD.',
+              'My personal identity lab: an isolated Active Directory domain to practise IAM and attacks against AD.'),
+      points: [
+        L('Contrôleur de domaine Windows Server (corp.local), poste Windows 11, machine Kali sur un réseau isolé', 'Windows Server domain controller (corp.local), Windows 11 workstation and Kali machine on an isolated network'),
+        L('Prévu : administration par tiers, MFA TOTP, LAPS, politiques de mots de passe fines', 'Planned: tiered administration, TOTP MFA, LAPS, fine-grained password policies'),
+        L('Validation par des attaques Kerberoasting et Pass-the-Hash', 'Validated with Kerberoasting and Pass-the-Hash attacks')
+      ],
+      tags: ['Active Directory', 'Kerberos', 'Windows Server', 'Kali'],
+      status: L('Lab en construction', 'Lab under construction'), link: '' },
+    { id: 'net', x: '90%', y: '50%', icon: 'Server', cyber: true, code: 'PRJ-04', label: L('Archi pfSense', 'pfSense network'),
+      kind: L('Sécurité réseau', 'Network security'), meta: '05–06/2026',
+      title: L('Sécuriser une architecture d’entreprise', 'Securing an enterprise network'),
+      text: L('Mini-projet de cycle ingénieur : protéger un réseau d’entreprise simulé dans VirtualBox (Ubuntu, Windows, Kali).',
+              'Engineering-school mini-project: protecting a simulated enterprise network in VirtualBox (Ubuntu, Windows, Kali).'),
+      points: [
+        L('Pare-feu et segmentation avec pfSense', 'Firewall and segmentation with pfSense'),
+        L('Accès distant sécurisé avec OpenVPN', 'Secure remote access with OpenVPN'),
+        L('Détection d’intrusion avec Suricata et analyse des logs', 'Intrusion detection with Suricata and log analysis')
+      ],
+      tags: ['pfSense', 'OpenVPN', 'Suricata', 'VirtualBox'],
+      status: L('Terminé · dépôt public', 'Completed · public repo'), link: 'https://github.com/nouhaila2030/secure-network-lab' },
+    { id: 'cowork', x: '82%', y: '82%', icon: 'Pipe', cyber: false, code: 'PRJ-05', label: 'CoWork',
+      kind: L('DevSecOps · équipe de 4', 'DevSecOps · team of 4'), meta: '10–12/2026',
+      title: L('CoWork, une pipeline DevSecOps assistée par IA', 'CoWork, an AI-augmented DevSecOps pipeline'),
+      text: L('Plateforme de réservation de salles avec paiement en mode test et QR code, livrée avec une chaîne DevSecOps complète.',
+              'A room-booking platform with test-mode payments and QR codes, delivered with a complete DevSecOps pipeline.'),
+      points: [
+        L('Mon rôle : module IA de tri des alertes avec n8n et l’API Gemini, coordination de l’équipe', 'My role: AI alert-triage module with n8n and the Gemini API, team coordination'),
+        L('Application mobile React Native (Expo)', 'React Native (Expo) mobile app'),
+        L('Stack : React, Express, PostgreSQL, Docker, Terraform sur AWS, GitHub Actions', 'Stack: React, Express, PostgreSQL, Docker, Terraform on AWS, GitHub Actions')
+      ],
+      tags: ['GitHub Actions', 'Docker', 'Terraform', 'AWS', 'n8n', 'Gemini', 'React Native'],
+      status: L('Projet d’équipe · dépôt public', 'Team project · public repo'), link: 'https://github.com/cowork-devsecops-team/cowork-devsecops' },
+    { id: 'glau', x: '50%', y: '85%', icon: 'Eye', cyber: false, code: 'PRJ-06', label: 'GlaucomaAI',
+      kind: L('IA · sécurité des données', 'AI · data security'), meta: '2026',
+      title: L('GlaucomaAI, la couche sécurité', 'GlaucomaAI, the security layer'),
+      text: L('Application de détection du glaucome par IA, réalisée en équipe Scrum. J’ai construit toute la couche sécurité.',
+              'An AI glaucoma-screening app built by a Scrum team. I built the whole security layer.'),
+      points: [
+        L('Chiffrement des images médicales avec Fernet', 'Medical image encryption with Fernet'),
+        L('Authentification JWT et isolation des données par utilisateur', 'JWT authentication and per-user data isolation'),
+        L('Logs d’audit JSON, nettoyage automatique (TTL) et tests unitaires de sécurité', 'JSON audit logs, automatic TTL clean-up and security unit tests')
+      ],
+      tags: ['Python', 'Fernet', 'JWT', 'Tests'],
+      status: L('Dépôt public', 'Public repo'), link: 'https://github.com/nouhaila2030/glaucoma-detection-ai' },
+    { id: 'campus', x: '18%', y: '82%', icon: 'User', cyber: false, code: 'PRJ-07', label: 'Campus Présence',
+      kind: L('Full stack · binôme', 'Full stack · pair project'), meta: '2026',
+      title: 'Campus Présence',
+      text: L('Gestion des présences par reconnaissance faciale, sur le web et le mobile.', 'Attendance tracking with facial recognition, on web and mobile.'),
+      points: [
+        L('Back-end Spring Boot, front Angular, mobile React Native, service IA en Flask', 'Spring Boot back end, Angular front end, React Native mobile app, Flask AI service'),
+        L('Correction d’une faille : mots de passe stockés en clair, remplacés par un hachage BCrypt', 'Fixed a flaw: plain-text passwords replaced with BCrypt hashing')
+      ],
+      tags: ['Spring Boot', 'Angular', 'React Native', 'Flask', 'BCrypt'],
+      status: L('Dépôt public', 'Public repo'), link: 'https://github.com/nouhaila2030/campus-presence' },
+    { id: 'conges', x: '10%', y: '50%', icon: 'Code', cyber: false, code: 'PRJ-08', label: L('Gestion congés', 'Leave manager'),
+      kind: L('Stage dev', 'Dev internship'), meta: '07/2025',
+      title: L('Application de gestion des congés', 'Leave management app'),
+      text: L('Projet de stage dans une administration publique : une application RH pour demander et valider les congés.',
+              'Internship project in a public administration: an HR app to request and approve leave.'),
+      points: [
+        L('Front React, back-end Laravel, base MySQL', 'React front end, Laravel back end, MySQL database'),
+        L('Gestion des demandes, des validations et des soldes de congés', 'Handles requests, approvals and leave balances')
+      ],
+      tags: ['React', 'Laravel', 'MySQL'],
+      status: L('Dépôt public (front-end)', 'Public repo (front end)'), link: 'https://github.com/nouhaila2030/leave-management-laravel-react' }
+  ];
+  const on = {};
+  const nodes = defs.map((d) => {
+    const c = d.cyber ? acc : pur;
+    const s = sel === d.id;
+    on[d.id] = s ? 'on' : '';
+    return {
+      x: d.x, y: d.y, label: d.label, selected: s, color: c,
+      bw: s ? '2px' : '1.5px',
+      bg: s ? '#161B26' : '#10141B',
+      shadow: s ? '0 0 26px ' + c + ', inset 0 0 14px ' + c + '33' : '0 0 12px ' + c + '66',
+      labelColor: s ? '#FFFFFF' : '#C9CFD9',
+      iShield: d.icon === 'Shield', iTarget: d.icon === 'Target', iKey: d.icon === 'Key',
+      iServer: d.icon === 'Server', iCode: d.icon === 'Code', iPipe: d.icon === 'Pipe',
+      iEye: d.icon === 'Eye', iUser: d.icon === 'User',
+      pick: () => this.setState({ sel: d.id })
+    };
+  });
+  const c0 = defs.filter((d) => d.id === sel)[0] || defs[0];
+  const cur = {
+    code: c0.code, kind: c0.kind, meta: c0.meta, title: c0.title, text: c0.text,
+    points: c0.points.map((x) => ({ t: x })), tags: c0.tags.map((l) => ({ label: l })),
+    status: c0.status, link: c0.link, hasLink: !!c0.link,
+    color: c0.cyber ? acc : pur
+  };
+  const sk = (port, svc, title, color, items) => ({ port, svc, title, color, glow: color + '88', items: items.map((l) => ({ l })) });
+  const skills = [
+    sk('SOC', 'siem', L('SOC et détection', 'SOC and detection'), acc, ['Wazuh', 'Splunk', 'ELK Stack', 'Elasticsearch', 'Kibana', 'Suricata', 'TheHive', 'Cortex', 'MISP', 'OpenCTI', 'Shuffle (SOAR)', 'Nessus', 'VirusTotal', 'Sigma', 'Cyber Kill Chain', 'Pyramid of Pain', L('Analyse de phishing', 'Phishing analysis'), L('Règles de détection Wazuh', 'Wazuh detection rules'), L('Réponse à incident', 'Incident response')]),
+    sk('RED', 'pentest', L('Pentest et Red Team', 'Pentest and Red Team'), '#FF3B4E', ['Kali Linux', 'Nmap', 'Metasploit', 'Hydra', 'Mimikatz', 'Atomic Red Team', 'MITRE Caldera', 'MITRE ATT&CK', L('Exploitation de CVE', 'CVE exploitation'), 'CVSS', 'OSINT', 'Wireshark', L('Analyse MITM', 'MITM analysis')]),
+    sk('APP', 'appsec', L('Sécurité des applications', 'Application security'), '#FF3B4E', ['Burp Suite', 'PortSwigger Web Security Academy', 'OWASP ASVS 5.0', 'OWASP crAPI', L('Sécurité des API', 'API security'), 'OWASP Top 10', L('Threat modeling d’API', 'API threat modeling'), 'MobSF', 'jadx', 'APKTool', 'DIVA', 'InsecureBankv2']),
+    sk('IAM', 'kerberos', L('Identité et accès', 'Identity and access'), acc, ['Active Directory', 'Kerberos', 'NTLM', 'Kerberoasting', 'Pass-the-Hash', 'OAuth 2.0', 'OAuth 2.1', 'OpenID Connect', 'JWT', 'Spring Security', 'BCrypt', L('Chiffrement AES-256 (Fernet)', 'AES-256 encryption (Fernet)'), L('Cryptographie post-quantique (RSA vs Kyber)', 'Post-quantum cryptography (RSA vs Kyber)'), L('RGPD', 'GDPR')]),
+    sk('NET', 'firewall', L('Réseau et systèmes', 'Networks and systems'), acc, ['pfSense', 'OpenVPN', 'Suricata', 'iptables', 'Wireshark', 'TCP/IP', 'DNS', 'DHCP', L('Architecture DMZ', 'DMZ architecture'), L('Segmentation réseau', 'Network segmentation'), L('Durcissement Linux', 'Linux hardening'), 'Linux (Ubuntu, Kali)', 'Windows Server', 'Windows 11', 'VirtualBox']),
+    sk('OPS', 'devsecops', L('DevSecOps et cloud', 'DevSecOps and cloud'), '#3DDC97', ['Docker', 'Docker Compose', L('Sécurisation de conteneurs', 'Container hardening'), 'SAST', 'SCA', 'DAST', 'Secret scanning', 'GitHub Actions', 'GitLab CI/CD', 'Git', 'Bash', 'Terraform', 'AWS', L('Sécurité du cloud', 'Cloud security'), 'Killercoda', 'TOGAF']),
+    sk('DEV', 'http', L('Développement', 'Development'), pur, ['React', 'React Native (Expo)', 'Angular', 'Next.js', 'JavaScript', 'Node.js', 'Express', 'PHP', 'Laravel', 'Java', 'Spring Boot', 'Thymeleaf', 'Flask', 'Supabase', 'PostgreSQL', 'MySQL', 'HTML', 'CSS', 'API REST', L('Stripe (mode test)', 'Stripe (test mode)'), 'Scrum, Trello']),
+    sk('AI', 'data', L('Data et IA', 'Data and AI'), pur, ['Python', 'Jupyter', 'Anaconda', 'scikit-learn', 'TensorFlow / Keras', L('CNN (images médicales)', 'CNN (medical images)'), 'Random Forest', L('Reconnaissance faciale (DeepFace)', 'Facial recognition (DeepFace)'), 'n8n', L('API Gemini', 'Gemini API'), L('Agents IA', 'AI agents')])
+  ];
+  const timeline = [
+    { date: L('Février 2027', 'February 2027'), tag: L('PFE', 'INTERNSHIP'), title: L('Stage de fin d’études, 6 mois', '6-month final-year internship'), text: L('Recherche en cours : SOC, sécurité des SI, DevSecOps, IAM, et aussi dev, cloud et data.', 'Now looking: SOC, information security, DevSecOps, IAM, and also dev, cloud and data.'), color: '#FF3B4E', cls: 'tnode' },
+    { date: '2026', tag: 'CTF', title: 'Academia Cyber Competition 2026 (DGSSI)', text: L('1re équipe de la FST Marrakech : 62e sur 1071 équipes, 35e sur 194 établissements.', 'Top team from FST Marrakech: 62nd of 1,071 teams, 35th of 194 institutions.'), color: '#FFC85C', cls: '' },
+    { date: '12/2026', tag: 'CERTIF', title: 'SOC Level 1 – TryHackMe', text: L('Parcours complet : triage d’alertes, SIEM, analyse réseau et endpoint, phishing.', 'Full learning path: alert triage, SIEM, network and endpoint analysis, phishing.'), color: '#3DDC97', cls: '' },
+    { date: '10/2026 – 12/2026', tag: L('PROJET', 'PROJECT'), title: L('CoWork, pipeline DevSecOps', 'CoWork, DevSecOps pipeline'), text: L('Projet en équipe de 4 à la FST. Je m’occupe du module IA (n8n et Gemini) et de l’app mobile.', 'Team project of 4 at FST. I own the AI module (n8n and Gemini) and the mobile app.'), color: pur, cls: '' },
+    { date: '07/2026 – 09/2026', tag: L('STAGE', 'INTERNSHIP'), title: L('DSI de Ménara Holding, Marrakech', 'IT department, Ménara Holding, Marrakech'), text: L('Cybersécurité opérationnelle : mise en place d’un SOC et audit de sécurité offensif.', 'Operational cybersecurity: building a SOC and an offensive security audit.'), color: acc, cls: '' },
+    { date: '05/2026 – 06/2026', tag: L('PROJET', 'PROJECT'), title: L('Architecture sécurisée pfSense', 'Secure pfSense architecture'), text: L('Pare-feu, VPN et détection d’intrusion sur un réseau d’entreprise simulé.', 'Firewall, VPN and intrusion detection on a simulated enterprise network.'), color: acc, cls: '' },
+    { date: '07/2025', tag: L('STAGE', 'INTERNSHIP'), title: L('Stage en développement web', 'Web development internship'), text: L('Application de gestion des congés avec React, Laravel et MySQL.', 'Leave management app with React, Laravel and MySQL.'), color: pur, cls: '' },
+    { date: '→ 2027', tag: L('FORMATION', 'EDUCATION'), title: L('Cycle ingénieur, Sécurité de l’Information et des Technologies', 'Engineering degree, Information and Technology Security'), text: L('Faculté des Sciences et Techniques, Université Cadi Ayyad, Marrakech.', 'Faculty of Sciences and Techniques (FST), Cadi Ayyad University, Marrakech.'), color: acc, cls: '' }
+  ];
+  const ct = (name, meta, color, link, hi) => ({ name, meta, color, glow: color + '88', link, hasLink: !!link, aria: L('Vérifier le certificat ', 'Verify the certificate ') + name, border: hi ? '#1F3A2E' : '#22262E', bg: hi ? '#0F1814' : '#12151B' });
+  const certs = [
+    ct('SOC Level 1', L('TryHackMe · parcours complet · 12/2026', 'TryHackMe · full path · 12/2026'), '#3DDC97', 'https://tryhackme.com/certificate/THM-HD4TQBPPXU', true),
+    ct('Cyber Security 101', L('TryHackMe · parcours complet', 'TryHackMe · full path'), '#3DDC97', 'https://tryhackme.com/certificate/THM-419TR1R9R7', false),
+    ct('Ethical Hacker', 'Cisco Networking Academy · Credly', acc, 'https://www.credly.com/badges/213f46a0-fd37-45b2-946f-e8cc7a14c310', false),
+    ct('Introduction to Cybersecurity', 'Cisco Networking Academy · Credly', acc, 'https://www.credly.com/badges/b8efb2bb-8542-4c99-9e36-10d2ec88e945', false),
+    ct('Introduction to Critical Infrastructure Protection (CIP)', 'OPSWAT Academy', '#FFC85C', 'https://learn.opswatacademy.com/certificate/sZ1F7T0miA', false),
+    ct('Windows Fundamentals 1', 'TryHackMe · room · 10/2026', '#3DDC97', '', false)
+  ];
+  return {
+    accent: acc, accentGlow: acc + '88', nodes, cur, on, skills, timeline, certs, t,
+    isFr: !en, isEn: en,
+    frBg: en ? 'transparent' : acc, frFg: en ? '#B7BFCC' : '#06101F',
+    enBg: en ? acc : 'transparent', enFg: en ? '#06101F' : '#B7BFCC',
+    setFr: () => this.setState({ lang: 'fr' }),
+    setEn: () => this.setState({ lang: 'en' })
+  };
+}
+}
+
+  var comp = new Component();
+  var tpl = document.getElementById('tpl').content;
+  var root = document.getElementById('app');
+  var handlers = [];
+  var HOLE = /\{\{\s*([^}]+?)\s*\}\}/g;
+
+  function look(path, sc) {
+    if (path === 'true') return true;
+    if (path === 'false') return false;
+    if (/^-?\d+(\.\d+)?$/.test(path)) return Number(path);
+    var parts = path.split('.'), v = sc;
+    for (var i = 0; i < parts.length; i++) { if (v == null) return undefined; v = v[parts[i]]; }
+    return v;
+  }
+  function interp(str, sc) {
+    return str.replace(HOLE, function (_, p) { var v = look(p, sc); return v == null ? '' : String(v); });
+  }
+  function whole(str) { var mm = /^\s*\{\{\s*([^}]+?)\s*\}\}\s*$/.exec(str); return mm ? mm[1] : null; }
+
+  function render(node, sc, outArr) {
+    if (node.nodeType === 3) { outArr.push(document.createTextNode(interp(node.nodeValue, sc))); return; }
+    if (node.nodeType !== 1) return;
+    var tag = node.localName;
+    if (tag === 'sc-for') {
+      var list = look(whole(node.getAttribute('list')), sc) || [];
+      var as = node.getAttribute('as') || 'item';
+      list.forEach(function (it, i) {
+        var s2 = Object.create(sc); s2[as] = it; s2.$index = i;
+        node.childNodes.forEach(function (c) { render(c, s2, outArr); });
+      });
+      return;
+    }
+    if (tag === 'sc-if') {
+      if (look(whole(node.getAttribute('value')), sc)) node.childNodes.forEach(function (c) { render(c, sc, outArr); });
+      return;
+    }
+    var el = document.createElementNS(node.namespaceURI, node.localName);
+    for (var i = 0; i < node.attributes.length; i++) {
+      var a = node.attributes[i], name = a.name, val = a.value;
+      if (/^hint-/.test(name)) continue;
+      if (/^on[a-z]+$/i.test(name)) {
+        var fn = look(whole(val), sc);
+        if (typeof fn === 'function') { handlers.push(fn); el.setAttribute('data-' + name.slice(2).toLowerCase(), String(handlers.length - 1)); }
+        continue;
+      }
+      var w = whole(val);
+      var v = w !== null ? look(w, sc) : interp(val, sc);
+      if (v === undefined || v === null) v = '';
+      el.setAttribute(name, String(v));
+    }
+    var kids = node.content ? node.content.childNodes : node.childNodes;
+    kids.forEach(function (c) { var arr = []; render(c, sc, arr); arr.forEach(function (n) { el.appendChild(n); }); });
+    outArr.push(el);
+  }
+
+  function morph(a, b) {
+    if (a.nodeType !== b.nodeType || a.nodeName !== b.nodeName) { a.parentNode.replaceChild(b, a); return; }
+    if (a.nodeType === 3) { if (a.nodeValue !== b.nodeValue) a.nodeValue = b.nodeValue; return; }
+    if (a.nodeType !== 1) return;
+    var i, at;
+    for (i = a.attributes.length - 1; i >= 0; i--) { at = a.attributes[i].name; if (!b.hasAttribute(at)) a.removeAttribute(at); }
+    for (i = 0; i < b.attributes.length; i++) { at = b.attributes[i]; if (a.getAttribute(at.name) !== at.value) a.setAttribute(at.name, at.value); }
+    var ac = Array.prototype.slice.call(a.childNodes), bc = Array.prototype.slice.call(b.childNodes);
+    for (i = 0; i < bc.length; i++) { if (i < ac.length) morph(ac[i], bc[i]); else a.appendChild(bc[i]); }
+    for (i = bc.length; i < ac.length; i++) a.removeChild(ac[i]);
+  }
+
+  function draw() {
+    handlers = [];
+    var vals = comp.renderVals();
+    var frag = document.createElement('div');
+    tpl.childNodes.forEach(function (c) { var arr = []; render(c, vals, arr); arr.forEach(function (n) { frag.appendChild(n); }); });
+    if (!root.firstChild) { while (frag.firstChild) root.appendChild(frag.firstChild); }
+    else morph(root, (function () { var r = root.cloneNode(false); while (frag.firstChild) r.appendChild(frag.firstChild); return r; })());
+    var lang = (comp.state && comp.state.lang) || 'fr';
+    document.documentElement.lang = lang;
+    document.title = lang === 'en' ? 'Nouhaila EL HAMAL · Information Systems Security Engineer' : 'Nouhaila EL HAMAL · Ingénieure en sécurité des systèmes d’information';
+  }
+  var pending = false;
+  function schedule() { if (pending) return; pending = true; requestAnimationFrame(function () { pending = false; draw(); }); }
+
+  root.addEventListener('click', function (e) {
+    var t = e.target.closest('[data-click]');
+    if (!t || !root.contains(t)) return;
+    var fn = handlers[Number(t.getAttribute('data-click'))];
+    if (fn) fn(e);
+  });
+
+  try { var saved = localStorage.getItem('lang'); if (saved === 'en' || saved === 'fr') comp.state = { lang: saved }; } catch (e) {}
+  if (!comp.state.lang && /^en/i.test(navigator.language || '') && !/^fr/i.test(navigator.language || '')) comp.state = { lang: 'en' };
+  var orig = comp.setState.bind(comp);
+  comp.setState = function (p) { if (p && p.lang) { try { localStorage.setItem('lang', p.lang); } catch (e) {} } orig(p); };
+  draw();
+})();
+</script>
+</body>
+</html>
